@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy 20th Birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+
+<style>
+/* ========== COLORS & FONTS (change the theme here) ========== */
+:root{
+  --burgundy:#4A0E17; --cream:#FAF6F0; --gold:#C9A24B; --navy:#16213E;
+  --ink:#3b1d22; --red:#B3202F;
+  --hand:'Caveat',cursive; --body:'Poppins',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--body);color:var(--ink);overflow:hidden;
+  background:radial-gradient(circle at 15% 10%,#8a2a3566,transparent 45%),
+             radial-gradient(circle at 90% 90%,#c9772b40,transparent 45%),var(--burgundy);
+}
+
+/* ========== SCREENS & TRANSITIONS ========== */
+.screen{
+  position:fixed;inset:0;overflow-y:auto;display:flex;
+  padding:calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+  opacity:0;visibility:hidden;transform:translateY(18px);
+  transition:opacity .5s,transform .5s,visibility .5s;
+}
+.screen.active{opacity:1;visibility:visible;transform:none}
+.card{
+  margin:auto;width:100%;max-width:400px;text-align:center;
+  background:var(--cream);border:1.5px solid var(--gold);border-radius:24px;
+  padding:28px 24px;box-shadow:0 18px 45px #0006,inset 0 0 0 5px var(--cream),inset 0 0 0 6px #c9a24b55;
+}
+h1,h2{font-weight:600;line-height:1.2}
+h2{font-size:1.4rem}
+p{line-height:1.7;font-size:.95rem;margin:12px 0}
+.hand{font-family:var(--hand);font-size:2rem;font-weight:700;color:var(--red);line-height:1.2}
+
+/* ========== BUTTONS ========== */
+.btn{
+  font:500 .95rem var(--body);background:var(--navy);color:#fff;border:0;border-radius:99px;
+  padding:14px 26px;min-height:48px;margin-top:14px;cursor:pointer;
+  transition:transform .15s,box-shadow .2s,background .2s;
+}
+.btn:hover{background:#24335c;transform:translateY(-2px);box-shadow:0 8px 18px #16213e55}
+.btn:active{transform:scale(.96)}
+.btn.alt{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.alt:hover{background:#16213e12}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* ========== 1. ENVELOPE ========== */
+#s1{cursor:pointer;color:var(--cream);text-align:center}
+.wrap{margin:auto;width:100%;max-width:400px}
+#s1 .hand{color:var(--cream);font-size:clamp(3.4rem,16vw,5rem)}
+.envelope{
+  display:block;width:min(100%,330px);margin:26px auto;background:none;border:0;cursor:pointer;
+  filter:drop-shadow(0 18px 20px #0007);transition:transform .3s;
+}
+.envelope svg{display:block;width:100%}
+#s1:hover .envelope{transform:translateY(-6px) rotate(-1.5deg)}
+#s1 .small{font-family:var(--hand);font-size:1.6rem}
+
+/* ========== 2. MEMORY PHOTO ========== */
+.photo{
+  position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;margin-bottom:18px;
+  background:#efe3d6;border:1px dashed var(--gold);display:grid;place-items:center;
+}
+.photo span{font-family:var(--hand);font-size:1.5rem;padding:12px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ========== 3. BIRTHDAY ========== */
+.balloons{width:190px;max-width:75%;display:block;margin:0 auto 8px;animation:float 3.5s ease-in-out infinite}
+.title{font-weight:800;font-size:clamp(1.7rem,8vw,2.2rem);color:var(--burgundy)}
+.confetti{position:fixed;top:-14px;width:8px;height:14px;pointer-events:none;z-index:9;animation:fall linear forwards}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+
+/* ========== 4. BUCKET LIST ========== */
+ul{list-style:none;margin:16px 0 6px;text-align:left}
+li label{display:flex;gap:12px;align-items:center;padding:13px 4px;border-bottom:1px solid #c9a24b55;cursor:pointer;font-size:.93rem}
+li input{width:22px;height:22px;flex:none;accent-color:var(--red)}
+li input:checked+span{text-decoration:line-through;opacity:.55}
+
+/* ========== 5. MUSIC PLAYER ========== */
+.flower{width:150px;height:150px;margin:18px auto;display:block;animation:spin 6s linear infinite;animation-play-state:paused}
+.playing .flower{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar{height:7px;background:#e8d9c8;border-radius:9px;overflow:hidden}
+#fill{height:100%;width:0;background:var(--red)}
+.times{display:flex;justify-content:space-between;font-size:.8rem;margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+
+@media (min-width:700px){ .card{max-width:450px;padding:38px 40px} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+
+<!-- All names and messages are edited in CONFIG inside the <script> at the bottom. -->
+
+<!-- ========== 1. ENVELOPE (the whole screen is tappable) ========== -->
+<section class="screen active" id="s1">
+  <div class="wrap">
+    <h1 class="hand" data-text="greeting"></h1>
+    <button class="envelope" type="button" aria-label="Open the envelope">
+      <svg viewBox="0 0 320 220" aria-hidden="true">
+        <rect width="320" height="220" rx="14" fill="#f1e6d6"/>
+        <path d="M0 214 130 108M320 214 190 108" stroke="#c9a24b" stroke-width="2" fill="none"/>
+        <path d="M0 10 160 142 320 10Q316 0 306 0H14Q4 0 0 10Z" fill="#faf6f0" stroke="#c9a24b" stroke-width="2"/>
+        <circle cx="160" cy="132" r="32" fill="#c9a24b" stroke="#e9cf8b" stroke-width="4"/>
+        <path d="M160 149C132 131 143 112 160 125C177 112 188 131 160 149Z" fill="#fff1c4"/>
+      </svg>
+    </button>
+    <p class="small">you’ve got new emails</p>
+    <p>tap anywhere to open ✨</p>
+  </div>
+</section>
+
+<!-- ========== 2. MEMORY CARD ========== -->
+<section class="screen" id="s2">
+  <div class="card">
+    <div class="photo">
+      <span>our photo goes here 📷</span>
+      <!-- PHOTO: put your picture next to index.html and name it couple.jpg (or change src) -->
+      <img src="couple.jpg" alt="The two of us" onerror="this.remove()">
+    </div>
+    <h2 class="hand">To my favorite person,</h2>
+    <p data-text="memory"></p>
+    <button class="btn" data-go="s3">birthday message →</button>
+  </div>
+</section>
+
+<!-- ========== 3. BIRTHDAY CARD ========== -->
+<section class="screen" id="s3">
+  <div class="card">
+    <svg class="balloons" viewBox="0 0 220 180" role="img" aria-label="Number 20 balloons">
+      <defs><linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#f6e2a4"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#8f6b22"/>
+      </linearGradient></defs>
+      <path d="M65 120q-15 30 25 55M155 120q15 30-55 55" stroke="#8f6b22" fill="none"/>
+      <text x="110" y="112" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="120"
+            fill="url(#foil)" stroke="url(#foil)" stroke-width="9" stroke-linejoin="round">20</text>
+      <path d="M52 45q8-14 22-14M132 45q8-14 22-14" stroke="#fff9" stroke-width="7" stroke-linecap="round" fill="none"/>
+    </svg>
+    <h2 class="title">HAPPY BIRTHDAY</h2>
+    <p class="hand">Happy 20th Birthday, <span data-text="name"></span>! 🎂✨</p>
+    <p data-text="wish"></p>
+    <button class="btn" data-go="s4">things we wanna do →</button>
+  </div>
+</section>
+
+<!-- ========== 4. BUCKET LIST ========== -->
+<section class="screen" id="s4">
+  <div class="card">
+    <h2 class="hand">turning 20, together</h2>
+    <ul id="list"></ul>
+    <p id="count" aria-live="polite"></p>
+    <button class="btn" data-go="s5">hear our song →</button>
+  </div>
+</section>
+
+<!-- ========== 5. MUSIC PLAYER ========== -->
+<section class="screen" id="s5">
+  <div class="card">
+    <h2>Our Special Track</h2>
+    <p class="hand" data-text="song"></p>
+    <svg class="flower" viewBox="-60 -60 120 120" aria-hidden="true">
+      <defs><ellipse id="petal" cy="-30" rx="19" ry="28" fill="#B3202F" stroke="#7d121f" stroke-width="1.5"/></defs>
+      <use href="#petal"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/>
+      <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/>
+      <circle r="15" fill="#c9a24b"/><circle r="7" fill="#f6e2a4"/>
+    </svg>
+    <div class="bar"><div id="fill"></div></div>
+    <div class="times"><span id="now">0:00</span><span id="total">0:37</span></div>
+    <button class="btn" id="play">▶ play</button>
+    <div class="row">
+      <button class="btn alt" id="replay">replay song</button>
+      <button class="btn alt" id="restart">back to the start</button>
+    </div>
+    <!-- AUDIO: the file name is set in CONFIG.audioFile -->
+    <audio id="audio" preload="auto"></audio>
+  </div>
+</section>
+
+<script>
+/* ==================== CUSTOMIZE HERE ==================== */
+const CONFIG = {
+  name: "Name",                 // their name
+  greeting: "hey babe!",
+  memory: "I still think about the first time we laughed so hard we couldn’t breathe. I didn’t know it then, but that was the moment my favorite days started having you in them.",
+  wish: "Twenty looks so good on you. I hope this year is gentle with you, brave with you, and full of the things that make you light up. I’ll be cheering the whole way.",
+  bucketList: [
+    "Watch a sunrise together",
+    "Take a spontaneous road trip",
+    "Cook a fancy dinner from scratch",
+    "Fill a photo booth strip with silly faces",
+    "Write letters to open when we’re 21"
+  ],
+  song: "I Will Always Love You",      
+  audioFile: "song.mp3",        // put your song next to index.html
+  clipSeconds: 37               // how long the player runs
+};
+/* ======================================================== */
+
+const $ = id => document.getElementById(id);
+document.querySelectorAll("[data-text]").forEach(el => el.textContent = CONFIG[el.dataset.text]);
+
+/* ---------- Screen navigation ---------- */
+function show(id){
+  document.querySelectorAll(".screen").forEach(s => {
+    const on = s.id === id;
+    s.classList.toggle("active", on);
+    s.inert = !on;              // hidden screens can't be tapped or focused
+    if (on) s.scrollTop = 0;
+  });
+  if (id !== "s5") pause();
+  if (id === "s3") confetti();
+}
+// One listener on the whole first screen. Envelope taps bubble up to it, so it fires once.
+$("s1").addEventListener("click", () => show("s2"));
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => show(b.dataset.go)));
+
+/* ---------- Confetti ---------- */
+function confetti(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const colors = ["#c9a24b","#B3202F","#faf6f0","#f29ca8","#6f8fd6"];
+  for (let i = 0; i < 90; i++){
+    const c = document.createElement("i");
+    c.className = "confetti";
+    c.style.cssText = `left:${Math.random()*100}vw;background:${colors[i%5]};` +
+      `animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*1.2}s`;
+    c.addEventListener("animationend", () => c.remove());
+    document.body.appendChild(c);
+  }
+}
+
+/* ---------- Bucket list ---------- */
+CONFIG.bucketList.forEach(item => {
+  const li = document.createElement("li");
+  li.innerHTML = "<label><input type='checkbox'><span></span></label>";
+  li.querySelector("span").textContent = item;
+  $("list").appendChild(li);
+});
+function updateCount(){
+  const done = $("list").querySelectorAll("input:checked").length;
+  const all = CONFIG.bucketList.length;
+  $("count").textContent = done === all ? "we did them all! 🥹" : `${done} of ${all} done`;
+}
+$("list").addEventListener("change", updateCount);
+updateCount();
+
+/* ---------- Music player ----------
+   Plays song.mp3 if it loads; otherwise a built-in music-box tune plays. */
+const audio = $("audio");
+let hasAudio = true, playing = false, time = 0, last = 0, frame;
+audio.addEventListener("error", () => hasAudio = false);
+audio.src = CONFIG.audioFile;
+
+/* Built-in backup tune (an original melody made in the browser) */
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let ctx, tune = [];
+function startTune(from){
+  if (!ctx) return;
+  stopTune();
+  const notes = [523,659,784,659,880,784,659,587,523,587,659,784,698,659,587,523];
+  const beat = 0.45;
+  for (let i = Math.ceil(from/beat); i*beat < CONFIG.clipSeconds; i++){
+    const at = ctx.currentTime + i*beat - from;
+    const osc = ctx.createOscillator(), vol = ctx.createGain();
+    osc.frequency.value = notes[i % notes.length];
+    vol.gain.setValueAtTime(0.2, at);
+    vol.gain.exponentialRampToValueAtTime(0.001, at + 0.8);
+    osc.connect(vol).connect(ctx.destination);
+    osc.start(at); osc.stop(at + 0.8);
+    tune.push(osc);
+  }
+}
+function stopTune(){
+  tune.forEach(o => { o.stop(); o.disconnect(); });
+  tune = [];
+}
+
+const fmt = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+const length = () => hasAudio && audio.duration ? Math.min(audio.duration, CONFIG.clipSeconds) : CONFIG.clipSeconds;
+
+function render(){
+  $("fill").style.width = Math.min(time/length()*100, 100) + "%";
+  $("now").textContent = fmt(time);
+  $("total").textContent = fmt(length());
+  $("play").textContent = playing ? "❚❚ pause" : "▶ play";
+  $("s5").classList.toggle("playing", playing);
+}
+function tick(stamp){
+  if (!playing) return;
+  time = hasAudio ? audio.currentTime : time + Math.max(0, stamp - last)/1000;
+  last = stamp;
+  if (time >= length() || (hasAudio && audio.ended)){ time = length(); pause(); return; }
+  render();
+  frame = requestAnimationFrame(tick);
+}
+function play(){
+  if (time >= length()) time = 0;
+  if (AudioCtx){ ctx = ctx || new AudioCtx(); ctx.resume(); }  // must run on a tap
+  playing = true;
+  if (hasAudio){
+    audio.currentTime = time;
+    audio.play().catch(err => {
+      if (err.name === "AbortError") return;     // paused before it could start
+      hasAudio = false;
+      if (playing) startTune(time);
+    });
+  } else startTune(time);
+  last = performance.now();
+  cancelAnimationFrame(frame);
+  frame = requestAnimationFrame(tick);
+  render();
+}
+function pause(){
+  playing = false;
+  audio.pause();
+  stopTune();
+  cancelAnimationFrame(frame);
+  render();
+}
+$("play").addEventListener("click", () => playing ? pause() : play());
+$("replay").addEventListener("click", () => { pause(); time = 0; play(); });
+$("restart").addEventListener("click", () => {
+  time = 0;
+  $("list").querySelectorAll("input").forEach(i => i.checked = false);
+  updateCount();
+  show("s1");
+});
+
+show("s1");
+</script>
+</body>
+</html>
